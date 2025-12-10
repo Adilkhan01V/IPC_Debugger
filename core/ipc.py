@@ -3,18 +3,15 @@ from enum import Enum, auto
 from typing import Any, Optional
 from collections import deque
 
-
 class IPCType(Enum):
     PIPE = auto()
     MSG_QUEUE = auto()
     SHARED_MEMORY = auto()
 
-
 @dataclass
 class IPCObject:
     id: str
     ipc_type: IPCType
-
 
 @dataclass
 class Pipe(IPCObject):
@@ -41,7 +38,6 @@ class Pipe(IPCObject):
         if not self.can_read():
             raise RuntimeError("Pipe empty")
         return self.buffer.popleft()
-
 
 @dataclass
 class MessageQueue(IPCObject):
